@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Yu Gothic UI", "Hiragino Sans", sans-serif;
+  color: #182e2b;
+  background: #f1f6f4;
+  line-height: 1.6;
+}
+body { margin: 0; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.top { background: #143a37; color: #fff; }
+.identity { display: flex; align-items: center; gap: .85rem; padding-block: 1.1rem; font-weight: 650; line-height: 1.35; }
+.mark { background: #d5eee5; color: #143a37; padding: .3rem .55rem; border-radius: .45rem; letter-spacing: .06em; }
+main { padding-block: clamp(1.6rem, 5vw, 3.6rem) 1.75rem; }
+h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.25; }
+.intro { margin: .65rem 0 1.6rem; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.grid li { min-width: 0; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.category, .detail-card, .back { background: #fff; border: 1px solid #97b4ac; }
+.category {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: .3rem .65rem;
+  width: 100%;
+  height: 100%;
+  min-height: 8rem;
+  padding: 1rem;
+  text-align: left;
+  border-radius: 1rem;
+}
+.category-name { font-size: 1.25rem; font-weight: 750; }
+.category-description { grid-column: 1 / -1; color: #38504b; }
+.arrow { color: #175848; font-size: 1.25rem; }
+.back { min-height: 48px; border-radius: .65rem; padding: .5rem .9rem; margin-bottom: 1rem; }
+.detail-card { border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); }
+.status { display: inline-block; margin: 0; padding: .35rem .65rem; background: #e5f1eb; border-radius: .4rem; font-weight: 650; }
+footer { padding-bottom: 1.5rem; color: #38504b; font-size: .9rem; }
+.skip { position: absolute; left: 1rem; top: 1rem; transform: translateY(-200%); }
+.skip:focus { transform: none; background: #fff; color: #143a37; padding: .5rem; }
+:focus-visible { outline: 3px solid #076860; outline-offset: 3px; }
+.skip:focus-visible { outline-color: #edb94f; }
+@media (hover: hover) { button:hover { background: #e5f1eb; } }
+button:active { background: #d5eee5; }
+@media (max-width: 56rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) {
+  .grid { grid-template-columns: 1fr; }
+  .category { min-height: 5.5rem; }
+}

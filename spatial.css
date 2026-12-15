@@ -1,0 +1,50 @@
+#spatial { text-align: left; border-top: 1px solid #afc9c1; }
+#spatial summary { padding: .9rem .2rem; cursor: pointer; font-weight: 700; }
+.map-options { display: flex; gap: .4rem; }
+.map-options button {
+  flex: 1; min-height: 50px; padding: .4rem;
+  border: 1px solid #175848; border-radius: .65rem; background: white;
+}
+.map-options button[aria-pressed="true"] { background: #175848; color: white; font-weight: bold; }
+#first-location { font-weight: bold; }
+#board-map {
+  position: relative; width: 100%; max-width: 36rem; aspect-ratio: 1;
+  margin: auto; border: 1px solid #88a8a0; border-radius: .7rem;
+  background: #f6faf9; container-type: inline-size;
+}
+#board-map svg, #map-labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+#board-map svg { z-index: 1; pointer-events: none; }
+#route { stroke: #2545a3; stroke-width: 5; fill: none; opacity: .58; stroke-linejoin: round; }
+#map-labels div {
+  position: absolute; transform: translate(-50%, -50%);
+  width: calc(74% / var(--side)); height: calc(74% / var(--side));
+  display: grid; place-items: center; border-radius: 15%;
+  background: white; border: 1px solid #b2c9c3;
+  font-size: 16px; font-size: clamp(14px, 36cqw / var(--side), 32px); line-height: 1;
+}
+#map-labels small, #map-labels span {
+  position: absolute; z-index: 2; font-weight: bold;
+  font-size: clamp(11px, .62em, 19px); padding: 1px; border-radius: .22em;
+}
+#map-labels small { top: -.35em; left: -.35em; background: #203a71; color: white; }
+#map-labels span { bottom: -.35em; right: -.35em; background: #fff; }
+#map-labels :is(small,span):empty, #map-labels strong { display: none; }
+#spatial:not(.heat) .hit { background: #c6f1df; color: #084535; }
+#spatial:not(.heat) .miss { background: #fff0c6; color: #664200; }
+#spatial:not(.heat) .error { border: 2px solid #a43821; color: #92291b; }
+#spatial:not(.heat) .first { outline: 2px solid #2545a3; outline-offset: 1px; }
+#spatial.heat :is(svg, small, span, b) { display: none; }
+#spatial.heat strong { display: block; }
+#spatial.heat [data-heat="1"] { background: #ffdda1; }
+#spatial.heat [data-heat="2"] { background: #ff9550; }
+#spatial.heat [data-heat="3"] { background: #982f1d; color: white; }
+#order-list { max-height: 16rem; overflow: auto; padding-left: 3rem; line-height: 2; }
+#spatial h2 { font-size: 1.2rem; }
+#regions table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+#regions caption { text-align: left; font-weight: bold; margin: .7rem 0; }
+#regions thead { background: #e5f1eb; }
+#regions :is(td,th) { padding: .45rem .25rem; border-bottom: 1px solid #c1d7cf; }
+#regions th:first-child { text-align: left; }
+@media (max-width: 380px) { #regions { font-size: .85rem; } }
+
+.search-note { text-align:left; padding:.8rem; background:#edf5f2; border-radius:.6rem; line-height:1.65; }

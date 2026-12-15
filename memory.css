@@ -1,0 +1,45 @@
+#mem-panel { max-width: 48rem; margin: auto; }
+#mem-rule, #mem-prompt {
+  background: #d5eee5; color: #143a37; border-radius: .7rem;
+  padding: .75rem; font-size: clamp(1.1rem, 3vw, 1.42rem); font-weight: bold;
+}
+#mem-prompt, #mem-actions, #mem-stage { text-align: center; }
+#mem-name, #mem-title { font-size: clamp(1.35rem, 4vw, 2rem); }
+#mem-progress { font-size: 1.2rem; font-weight: bold; }
+#mem-stage {
+  display: grid; gap: clamp(.35rem, 1.4vw, 1rem);
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  margin: auto;
+}
+#mem-stage.single {
+  display: grid; place-items: center; grid-template-columns: 1fr;
+  background: white; border-radius: 1rem;
+  height: clamp(10rem, 50vh, 27rem); font-size: clamp(5rem, 20vmin, 10rem);
+}
+#mem-stage.shape { grid-template-columns: repeat(4,minmax(0,1fr)); }
+#mem-stage.match { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#mem-stage.positions, #mem-stage.location {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  width: min(100%, max(12rem, 100vh - 22rem), 26rem);
+  aspect-ratio: 1; grid-template-rows: repeat(3,1fr);
+}
+#mem-stage :is(button,span) {
+  display: grid; place-items: center;
+  border: 2px solid #638c82; background: white; border-radius: .75rem;
+  font-size: clamp(1.7rem, 6vmin, 3rem); line-height: 1; padding: 0; min-height: 50px;
+}
+#mem-stage:not(.location) button { min-height: clamp(4rem, 14vh, 8rem); }
+#mem-stage button:active, #mem-stage button.chosen { background: #175848; color: white; opacity: 1; }
+#mem-stage button:disabled { cursor: default; }
+#mem-answer { font-size: 1.25rem; font-weight: bold; overflow-wrap: anywhere; margin: .65rem 0; }
+#mem-actions button:disabled { opacity: .55; cursor: default; }
+#mem-metrics { display: grid; grid-template-columns: repeat(2,1fr); gap: .65rem; }
+#mem-metrics div { padding: .75rem; border-radius: .7rem; background: #e5f1eb; }
+#mem-metrics dd { margin: 0; font-size: 1.25rem; font-weight: bold; }
+#mem-record summary { padding: .9rem 0; font-weight: bold; cursor: pointer; }
+#mem-log li { border-top: 1px solid #afc9c1; padding: .65rem 0; }
+@media (max-width: 36rem) {
+  #mem-prompt { margin-block: .6rem; }
+  #mem-metrics div { padding: .45rem; }
+  #mem-actions button { padding-inline: .65rem; }
+}

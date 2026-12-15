@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143a37">
+  <meta name="apple-mobile-web-app-title" content="CRT">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="./crt-180.png">
+  <link rel="icon" href="./crt-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script defer src="./pwa.js"></script>
+  <title>訓練カテゴリ | CRT</title>
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./number-search.css">
+  <script defer src="./categories.js"></script>
+  <script defer src="./search-tasks.js"></script>
+  <script defer src="./purpose.js"></script>
+  <script defer src="./settings.js"></script>
+  <script defer src="./search-measures.js"></script>
+  <script defer src="./search-results.js"></script>
+  <link rel="stylesheet" href="./spatial.css">
+  <script defer src="./spatial.js"></script>
+  <link rel="stylesheet" href="./scanning.css">
+  <script defer src="./scanning.js"></script>
+  <script defer src="./number-search.js"></script>
+  <link rel="stylesheet" href="./reaction.css">
+  <script defer src="./reaction-measures.js"></script>
+  <script defer src="./reaction-results.js"></script>
+  <script defer src="./reaction.js"></script>
+  <link rel="stylesheet" href="./memory.css">
+  <script defer src="./memory-rounds.js"></script>
+  <script defer src="./executive-measures.js"></script>
+  <script defer src="./memory-measures.js"></script>
+  <script defer src="./memory.js"></script>
+  <link rel="stylesheet" href="./executive.css">
+  <script defer src="./executive-rounds.js"></script>
+  <script defer src="./executive.js"></script>
+  <link rel="stylesheet" href="./history.css">
+  <script defer src="./vault.js"></script>
+  <script defer src="./database.js"></script>
+  <link rel="stylesheet" href="./trends.css">
+  <script defer src="./trend-data.js"></script>
+  <script defer src="./trends.js"></script>
+  <script defer src="./csv.js"></script>
+  <script defer src="./pdf.js"></script>
+  <script defer src="./reports.js"></script>
+  <script defer src="./history.js"></script>
+  <link rel="stylesheet" href="./mode.css">
+  <script defer src="./mode.js"></script>
+  <script defer src="./backup-crypto.js"></script>
+  <script defer src="./backup.js"></script>
+  <link rel="stylesheet" href="./auth.css">
+  <script defer src="./credentials.js"></script>
+  <script defer src="./auth.js"></script>
+  <link rel="stylesheet" href="./storage.css">
+  <link rel="stylesheet" href="./tablet.css">
+  <script defer src="./touch.js"></script>
+  <script defer src="./status.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body class="staff-locked">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="top">
+    <div class="wrap identity">
+      <span class="mark" aria-hidden="true">CRT</span>
+      <span>Cognitive Rehabilitation Trainer</span>
+      <span id="mode-label">療法士モード</span>
+      <div id="staff-tools">
+        <button id="staff-change">パスワード変更</button>
+        <button id="staff-lock">ロック</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="practice" hidden aria-labelledby="practice-title">
+      <h1 id="practice-title" tabindex="-1"></h1>
+      <p id="practice-instruction"></p>
+      <button class="primary" id="practice-start">訓練を始める</button>
+      <button class="secondary" id="practice-unlock">療法士モードに戻る</button>
+    </section>
+    <div id="patient-bar">
+      <label>患者ID <select id="patient-select" disabled><option value="">お試し（保存なし）</option></select></label>
+      <button id="patient-new" disabled>新規登録</button>
+      <button id="history-open" disabled>訓練履歴</button>
+      <button id="backup-open">バックアップと復元</button>
+      <label>実施目的 <select id="purpose" autocomplete="off" aria-describedby="purpose-note">
+        <option value="training">訓練モード</option>
+        <option value="evaluation">補助評価モード</option>
+      </select></label>
+      <p id="purpose-note"></p>
+      <p id="migration-info" role="status" hidden></p>
+      <p id="patient-info" role="status"></p>
+      <div id="storage-panel">
+        <div id="pending-results" role="status" hidden>
+          <span id="pending-count"></span>
+          <button id="pending-retry">未保存の結果を再試行</button>
+        </div>
+        <p id="capacity-alert" role="status" hidden></p>
+        <p id="backup-alert" hidden></p>
+        <details id="storage-details">
+          <summary>保存状況とバックアップ <span id="storage-summary"></span></summary>
+          <div class="storage-columns">
+            <section>
+              <h3>ブラウザの保存容量</h3>
+              <p id="capacity-text">確認中…</p>
+              <progress id="capacity-meter" max="100" aria-label="保存枠の使用率" hidden></progress>
+              <p>この配信元全体の推定値です。端末本体の空き容量は端末の設定で確認してください。</p>
+              <p id="persist-state" role="status"></p>
+              <button id="persist-request" hidden>永続保存を申請</button>
+              <button id="storage-refresh">再確認</button>
+            </section>
+            <section>
+              <h3>暗号化バックアップ</h3>
+              <p id="storage-count"></p>
+              <dl>
+                <dt>最後の作成</dt><dd id="backup-latest"></dd>
+                <dt>全患者の作成</dt><dd id="backup-full"></dd>
+                <dt>全患者の照合</dt><dd id="backup-verified"></dd>
+              </dl>
+              <p>保存した全患者ファイルを「ファイルから復元」で復号すると照合できます。作成日時はダウンロードを開始した時点の記録です。</p>
+              <button id="storage-backup">バックアップと復元を開く</button>
+            </section>
+          </div>
+        </details>
+      </div>
+    </div>
+    <section id="home" aria-labelledby="home-title">
+      <h1 id="home-title" tabindex="-1">訓練カテゴリ</h1>
+      <p class="intro">確認したいカテゴリを選んでください。</p>
+      <ul class="grid" id="categories"></ul>
+      <noscript>カテゴリ選択にはJavaScriptを有効にしてください。</noscript>
+    </section>
+    <section id="detail" aria-labelledby="detail-title" hidden>
+      <button type="button" class="back" id="back">‹ カテゴリ一覧に戻る</button>
+      <div class="detail-card">
+        <h1 id="detail-title" tabindex="-1"></h1>
+        <p id="detail-description"></p>
+        <div id="handoff">
+          <label id="assigned-label" hidden>患者用の課題<select id="assigned-search"></select></label>
+          <button type="button" class="secondary" id="handoff-open">患者モードに切り替える</button>
+        </div>
+        <p class="status">このカテゴリの課題は準備中です。</p>
+        <form id="exec-form" hidden>
+          <div class="fields">
+            <label>課題<select name="exerciseKind">
+              <option value="steps">生活行為の手順並べ替え</option>
+              <option value="switching">ルール切り替え</option>
+              <option value="plan">計画立案</option>
+              <option value="shop">買い物</option>
+            </select></label>
+            <label><span id="exec-label">場面</span><select name="scenario"></select></label>
+            <label id="exec-block" hidden>ルール変更の間隔<select name="blockSize">
+              <option value="1">1問ごと</option><option value="2" selected>2問ごと</option><option value="3">3問ごと</option>
+            </select></label>
+          </div>
+          <p id="exec-help" role="status"></p>
+          <button class="primary" id="exec-start">開始する</button>
+        </form>
+        <form id="mem-form" hidden>
+          <div class="fields">
+            <label>課題<select name="mode"></select></label>
+            <label><span id="mem-unit"></span><select name="lengthSetting"></select></label>
+            <label>刺激の提示時間（1つずつ）<select name="showMs">
+              <option value="500">0.5秒</option><option value="1000" selected>1秒</option><option value="2000">2秒</option><option value="3000">3秒</option>
+            </select></label>
+            <label>保持時間<select name="holdMs">
+              <option value="0">なし</option><option value="1000" selected>1秒</option><option value="3000">3秒</option><option value="5000">5秒</option><option value="10000">10秒</option>
+            </select></label>
+            <label><span id="mem-count-label"></span><select name="rounds"></select></label>
+          </div>
+          <p id="mem-rule" role="status"></p>
+          <button class="primary" id="mem-start">開始する</button>
+        </form>
+        <form id="rt-form" hidden>
+          <h2>反応時間・持続性注意</h2>
+          <div class="fields">
+            <label>課題<select name="kind">
+              <option value="simple">単純反応</option>
+              <option value="select">選択反応</option>
+              <option value="inhibit">Go／No-Go</option>
+            </select></label>
+            <label>試行数<select name="trials"><option>10</option><option>20</option><option>40</option><option>60</option></select></label>
+            <label>回答時間<select name="windowMs">
+              <option value="1000">1秒</option><option value="2000" selected>2秒</option><option value="3000">3秒</option>
+            </select></label>
+          </div>
+          <p id="rt-rule" role="status"></p>
+          <p>「＋」の間は待ちます。図形が出たら、ルールに合わせて枠内を押してください。キーボードではスペースキーも使えます。</p>
+          <button class="primary" id="rt-start">開始する</button>
+        </form>
+        <form id="scan-form" hidden>
+          <h2>左右の図形探索</h2>
+          <p>見本と同じ図形をすべて押します。探索方向の案内が出ても、どの順番でも回答できます。</p>
+          <div class="fields">
+            <label>無視側（目印を置く側）<select name="focusSide">
+              <option value="left">左</option><option value="right">右</option>
+            </select></label>
+            <label>標的の配分<select name="balance">
+              <option value="even">左右均等</option><option value="left">左側重点</option><option value="right">右側重点</option>
+            </select></label>
+            <label>マスと標的の数<select name="pattern">
+              <option value="4-4">4×4・4個</option><option value="4-8">4×4・8個</option>
+              <option value="6-8">6×6・8個</option><option value="6-12">6×6・12個</option>
+            </select></label>
+            <label>探す図形<select name="shape"><option>○</option><option>△</option><option>□</option><option>◇</option></select></label>
+            <label data-training-only>端の目印と誘導<select name="anchor">
+              <option value="none">なし</option><option value="light">弱（細い線）</option>
+              <option value="medium" selected>中（太い線と矢印）</option><option value="strong">強（太い線と矢印・文字）</option>
+            </select></label>
+            <label data-training-only>探索方向の案内<select name="direction">
+              <option value="free">自由探索</option><option value="ltr">左から右</option><option value="rtl">右から左</option>
+            </select></label>
+            <label data-training-only>無回答時のヒント<select name="delay">
+              <option value="0">なし</option><option value="5">5秒後</option><option value="10" selected>10秒後</option><option value="15">15秒後</option>
+            </select></label>
+            <label>制限時間<select name="duration">
+              <option value="0">なし</option><option value="30">30秒</option><option value="60">60秒</option><option value="120">120秒</option>
+            </select></label>
+          </div>
+          <label data-training-only class="toggle"><input type="checkbox" name="scanRemaining" checked>残り個数を表示</label>
+          <label data-training-only class="toggle"><input type="checkbox" name="scanFeedback" checked>正誤フィードバック</label>
+          <p id="scan-summary" role="status"></p>
+          <button type="submit" class="primary" id="scan-start">図形探索を始める</button>
+          <button type="reset" class="secondary">初期設定に戻す</button>
+        </form>
+        <section id="number-intro" hidden>
+          <p>課題名を押すと始まります。「設定」で課題ごとに条件を変更できます。</p>
+          <div id="task-list"></div>
+        </section>
+      </div>
+    </section>
+    <section id="exercise" aria-label="数字探索" hidden>
+      <div id="playing">
+        <div class="task-bar">
+          <h1 tabindex="-1" id="prompt" aria-live="polite" aria-atomic="true"><span id="lead"></span> <strong id="target"></strong> <span id="action"></span></h1>
+          <span role="timer" id="timer" hidden></span>
+          <button class="secondary" id="stop">中止する</button>
+        </div>
+        <div id="scan-guide" hidden>
+          <span id="edge-guide"></span><span id="direction-guide"></span>
+        </div>
+        <div id="number-grid" role="group" aria-label="回答欄"></div>
+        <p id="scan-cue" role="status" hidden></p>
+        <p id="hint" role="status"></p>
+      </div>
+      <div id="finished" class="detail-card" hidden>
+        <h1 tabindex="-1" id="complete">9まで押せました</h1>
+        <p id="result-task"></p>
+        <dl id="metrics" aria-label="訓練結果"></dl>
+        <p class="search-note">未正答は、未回答と誤答のみの標的の合計です。途中終了・時間切れでは未到達の標的も含みます。反復回答は同じマスへの2回目以降の回答で、正答済みのマスは数えません。</p>
+        <details id="spatial">
+          <summary>探索軌跡・ヒートマップ・領域別集計</summary>
+          <div class="map-options">
+            <button id="trace-mode" aria-pressed="true">探索軌跡</button>
+            <button id="heat-mode" aria-pressed="false">ヒートマップ</button>
+          </div>
+          <p id="first-location"></p>
+          <div id="board-map">
+            <svg viewBox="0 0 1000 1000" aria-hidden="true"><polyline id="route"/><circle id="start-point" r="10" fill="#183777" stroke="white" stroke-width="3"/></svg>
+            <div id="map-labels"></div>
+          </div>
+          <p id="map-key"></p>
+          <p>線は回答位置を順に結んだものです。視線の移動は計測していません。</p>
+          <details id="order-info">
+            <summary>全回答の順序と正誤</summary>
+            <ol id="order-list"></ol>
+          </details>
+          <h2>領域別の標的検出率</h2>
+          <div id="regions"></div>
+          <p id="axes"></p>
+        </details>
+        <details id="result-info">
+          <summary>実施条件と集計方法</summary>
+          <dl id="conditions"></dl>
+          <p>標的検出率は正答数を全標的数で、選択正確度は正答数を総回答数で割った割合です。未正答標的数は、全標的数から正答数を引いた数です。</p>
+          <p>誤答も回答に含めます。正答済みのマスを再度押しても数えません。画面が非表示になると一時停止します。中止確認中の時間は除きます。</p>
+          <p>初回反応時間は開始から最初の回答まで、平均回答間隔は連続する回答の時間差の平均です。回答数が足りない項目は「—」と表示します。</p>
+        </details>
+        <button class="primary" id="retry">もう一度行う</button>
+        <button class="secondary" id="return">注意機能に戻る</button>
+      </div>
+      <dialog id="confirm-stop" aria-labelledby="question">
+        <h2 id="question">一時停止中</h2>
+        <p>中止すると、ここまでの結果を表示します。</p>
+        <button class="primary" id="resume" autofocus>続ける</button>
+        <button class="secondary" id="quit">中止して結果を見る</button>
+      </dialog>
+    </section>
+    <section id="reaction" hidden>
+      <div id="rt-play">
+        <div class="task-bar">
+          <h1 id="rt-name"></h1><span id="rt-progress"></span>
+          <button class="secondary" id="rt-stop">一時停止・中止</button>
+        </div>
+        <p id="rt-instruction"></p>
+        <button id="rt-pad" aria-label="回答エリア"><span id="rt-symbol"></span></button>
+        <p role="status" id="rt-message"></p>
+      </div>
+      <div id="rt-result" class="detail-card" hidden>
+        <h1 tabindex="-1" id="rt-heading"></h1>
+        <p id="rt-context"></p>
+        <dl id="rt-values"></dl>
+        <p id="rt-method"></p>
+        <h2>反応時間の推移</h2>
+        <p id="rt-caption"></p>
+        <div id="rt-chart" aria-hidden="true"></div>
+        <div id="rt-axis" aria-hidden="true"></div>
+        <details id="rt-detail">
+          <summary>試行ごとの記録と集計方法</summary>
+          <p>正しく押した試行で計算します。標準偏差は標本標準偏差、CVは標準偏差÷平均×100です。前後半は終了した試行を順に分け、奇数なら中央の試行を比較から除きます。算出できない項目は「—」です。</p>
+          <p>早押しは「＋」の間の入力です。中断した試行の早押しも総数に含めます。</p>
+          <div class="rt-scroll">
+            <table><thead><tr><th>試行</th><th>刺激</th><th>判定</th><th>反応時間</th><th>早押し</th><th>待機時間</th></tr></thead><tbody id="rt-log"></tbody></table>
+          </div>
+        </details>
+        <button class="primary" id="rt-again">もう一度行う</button>
+        <button class="secondary" id="rt-return">設定に戻る</button>
+      </div>
+      <dialog id="rt-dialog" aria-labelledby="rt-question">
+        <h2 id="rt-question">一時停止中</h2>
+        <p>続けると、今の試行を「＋」からやり直します。</p>
+        <button class="primary" id="rt-resume" autofocus>続ける</button>
+        <button class="secondary" id="rt-end">中止して結果を見る</button>
+      </dialog>
+    </section>
+    <section id="mem-panel" hidden>
+      <div id="mem-play">
+        <div class="task-bar">
+          <h1 id="mem-name"></h1><span id="mem-progress"></span>
+          <button class="secondary" id="mem-stop">一時停止・中止</button>
+        </div>
+        <p id="mem-prompt" tabindex="-1" role="status"></p>
+        <div id="mem-stage"></div>
+        <div id="mem-actions" hidden>
+          <p id="mem-answer" aria-live="polite"></p>
+          <button class="secondary" id="mem-undo">1つ戻す</button>
+          <button class="primary" id="mem-submit">回答を確定</button>
+        </div>
+      </div>
+      <div id="mem-result" class="detail-card" hidden>
+        <h1 id="mem-title" tabindex="-1"></h1>
+        <p id="mem-context"></p>
+        <dl id="mem-metrics"></dl>
+        <p id="mem-note"></p>
+        <details id="mem-record">
+          <summary>正解と回答を確認</summary>
+          <ol id="mem-log"></ol>
+        </details>
+        <button class="primary" id="mem-again">もう一度行う</button>
+        <button class="secondary" id="mem-return">設定に戻る</button>
+      </div>
+      <dialog id="mem-dialog" aria-labelledby="mem-question">
+        <h2 id="mem-question">一時停止中</h2>
+        <p>続けると、止めたところから再開します。中止すると確定済みの回答を集計します。</p>
+        <button class="primary" id="mem-resume" autofocus>続ける</button>
+        <button class="secondary" id="mem-end">中止して結果を見る</button>
+      </dialog>
+    </section>
+    <section id="exec-panel" hidden>
+      <div id="exec-play">
+        <div class="task-bar">
+          <h1 id="exec-title" tabindex="-1"></h1>
+          <span id="exec-progress"></span>
+          <button class="secondary" id="exec-stop">中止する</button>
+        </div>
+        <h2 id="exec-topic"></h2>
+        <p id="exec-rule"></p>
+        <div id="exec-sample"></div>
+        <div id="exec-options"></div>
+        <p id="exec-response" aria-live="polite"></p>
+        <div class="exec-controls">
+          <button class="secondary" id="exec-undo">1つ戻す</button>
+          <button class="primary" id="exec-confirm">回答を確定</button>
+        </div>
+      </div>
+      <div id="exec-results" class="detail-card" hidden>
+        <h1 id="exec-heading" tabindex="-1"></h1>
+        <p id="exec-summary"></p>
+        <p id="exec-breakdown"></p>
+        <button class="primary" id="exec-retry">もう一度行う</button>
+        <button class="secondary" id="exec-return">設定に戻る</button>
+        <h2>回答の振り返り</h2>
+        <div id="exec-log"></div>
+      </div>
+      <dialog id="exec-dialog" aria-labelledby="exec-question">
+        <h2 id="exec-question">課題を中止しますか？</h2>
+        <p>確定した回答だけを集計します。</p>
+        <button class="primary" id="exec-resume" autofocus>続ける</button>
+        <button class="secondary" id="exec-end">中止して結果を見る</button>
+      </dialog>
+    </section>
+  </main>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="options">
+      <p class="evaluation-note">補助評価中は正誤と残り個数を表示しません。</p>
+      <h2 id="settings-title"></h2>
+      <div class="fields">
+        <label>難易度<select name="level">
+          <option value="easy">初級</option><option value="medium">中級</option>
+          <option value="hard">上級</option><option value="custom">個別設定</option>
+        </select></label>
+        <label>マスの数<select name="side">
+          <option value="3">3 × 3</option><option value="4">4 × 4</option>
+          <option value="5">5 × 5</option><option value="6">6 × 6</option>
+        </select></label>
+        <label>探す文字・数字・図形<select name="symbol"></select></label>
+        <label>標的の数<select name="amount"></select></label>
+        <label>刺激の大きさ<select name="size">
+          <option value="small">小</option><option value="normal">中</option><option value="large">大</option>
+        </select></label>
+        <label>配置<select name="layout">
+          <option value="regular">整列</option><option value="random">不規則</option>
+        </select></label>
+        <label>制限時間<select name="seconds">
+          <option value="0">なし</option><option value="30">30秒</option>
+          <option value="60">60秒</option><option value="120">120秒</option>
+        </select></label>
+      </div>
+      <label data-training-only class="toggle"><input type="checkbox" name="remaining">残り個数を表示</label>
+      <label data-training-only class="toggle"><input type="checkbox" name="feedback">正誤フィードバック（正答の印・誤答のヒント）</label>
+      <p id="summary" role="status"></p>
+      <div class="actions">
+        <button type="submit" class="primary">適用する</button>
+        <button type="button" class="secondary" id="cancel-settings">キャンセル</button>
+        <button type="button" class="secondary" id="defaults">初期設定に戻す</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-heading">
+    <div class="history-head">
+      <h2 id="backup-heading">バックアップと復元</h2>
+      <button id="backup-close">閉じる</button>
+    </div>
+    <p id="backup-unsaved" role="alert" hidden>未保存の結果はファイルに含まれません。保存を再試行し、成功後にバックアップを作り直してください。</p>
+    <p>対象の患者IDと全期間の履歴を暗号化します。パスワードを忘れると復元できません。ファイルとは別に管理してください。</p>
+    <section>
+      <h3>バックアップを作成</h3>
+      <label>対象 <select id="backup-target"></select></label>
+      <label>保存用パスワード（12文字以上）
+        <input type="password" id="backup-password" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+      </label>
+      <label>もう一度入力
+        <input type="password" id="backup-repeat" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+      </label>
+      <p role="status" id="backup-save-status"></p>
+      <button id="backup-save">暗号化して保存</button>
+    </section>
+    <section>
+      <h3>ファイルから復元</h3>
+      <p>既存の記録は残し、不足分だけを追加します。IDが競合する場合は全件中止します。</p>
+      <label>暗号化ファイル（.crtbackup）または第17回のJSON<input id="backup-file" type="file"></label>
+      <div id="backup-unlock" hidden>
+        <label>保存時のパスワード<input id="backup-secret" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <button id="backup-decrypt">復号して内容を確認</button>
+      </div>
+      <div id="backup-preview" aria-live="polite"></div>
+      <button id="backup-apply" disabled>確認した内容で復元</button>
+      <button id="backup-reset" disabled>取り消す</button>
+    </section>
+    <p role="status" id="backup-status"></p>
+  </dialog>
+  <dialog id="history-dialog" aria-labelledby="history-heading">
+    <div class="history-head">
+      <h2 id="history-heading">訓練履歴</h2>
+      <button id="history-close">閉じる</button>
+    </div>
+    <div class="fields">
+      <label>患者ID<select id="history-patient"></select></label>
+      <label>実施目的<select id="history-purpose">
+        <option value="">すべて</option><option value="training">訓練</option>
+        <option value="evaluation">補助評価</option><option value="legacy">過去記録（区分なし）</option>
+      </select></label>
+      <label>課題<select id="history-task"></select></label>
+      <label>開始日<input type="date" id="history-from"></label>
+      <label>終了日<input type="date" id="history-until"></label>
+    </div>
+    <button id="history-reset">絞り込みを解除</button>
+    <p id="history-count" role="status"></p>
+    <details id="csv-panel">
+      <summary>CSV出力</summary>
+      <div class="fields">
+        <label>対象<select id="csv-scope"><option value="one">選択中の患者</option><option value="all">全患者</option></select></label>
+        <label>集計単位<select id="csv-kind"><option value="session">実施1回につき1行</option><option value="trial">回答・試行ごとに1行</option></select></label>
+      </div>
+      <p>上の実施目的・課題・期間を適用します。グラフ専用の条件は適用されません。</p>
+      <p>回答・試行別では回答も確定試行もない実施を除きます。未保存の結果は含まれません。</p>
+      <details><summary>Excel・EZRでの読み込み方</summary>
+        <p>UTF-8（BOM付き）・カンマ区切りです。Excelでは「データ」から「テキストまたはCSV」を選び、患者ID・日時・刺激・回答の列を文字列に指定してください。EZR用の読み込み手順は同梱のREADMEにあります。</p>
+        <p>時間の末尾が _ms の列はミリ秒、_pct は百分率です。空欄は該当なし・算出不可、0は数値のゼロです。</p>
+      </details>
+      <p>CSVは暗号化されません。保存先と対象を確認してください。</p>
+      <button id="csv-save">CSVの出力内容を確認</button>
+    </details>
+    <p id="export-message" role="status"></p>
+    <details id="trend-panel">
+      <summary>経時グラフ・初回と最新の比較</summary>
+      <p id="trend-empty" role="status"></p>
+      <div id="trend-body" hidden>
+        <h3 id="trend-title"></h3>
+        <div class="fields">
+          <label>表示指標<select id="trend-metric"></select></label>
+          <label>終了理由<select id="trend-reason"></select></label>
+          <label class="trend-wide">実施条件<select id="trend-condition"></select></label>
+        </div>
+        <p id="trend-setting"></p>
+        <p id="trend-info" role="status"></p>
+        <div id="trend-output">
+          <button id="trend-pdf">経過報告PDFを保存</button>
+          <button id="trend-share" hidden>経過報告PDFの共有画面を開く</button>
+          <div id="trend-comparison"></div>
+          <div id="trend-plot"></div>
+          <p id="trend-key"></p>
+          <details id="trend-details">
+            <summary>実施日時・数値・条件を確認</summary>
+            <div class="trend-scroll"><table id="trend-table"></table></div>
+          </details>
+        </div>
+      </div>
+    </details>
+    <p>PDFは患者IDを含み、暗号化されません。iPadでは共有画面の「ファイルに保存」から、施設で許可された保存先を選んでください。</p>
+    <div id="history-list"></div>
+    <button id="history-more" hidden type="button">さらに表示</button>
+    <button id="patient-remove" class="danger">この患者IDと全履歴を削除</button>
+  </dialog>
+  <dialog id="history-view" aria-labelledby="view-title">
+    <div class="history-head"><h2 id="view-title"></h2><button id="view-close">閉じる</button></div>
+    <div id="view-content"></div>
+  </dialog>
+  <dialog id="patient-confirm" aria-labelledby="patient-question">
+    <h2 id="patient-question"></h2>
+    <p id="patient-description"></p>
+    <button id="patient-cancel" autofocus>キャンセル</button>
+    <button id="patient-accept"></button>
+  </dialog>
+  <dialog id="mode-dialog" aria-labelledby="mode-heading">
+    <form id="mode-form" autocomplete="off">
+      <h2 id="mode-heading"></h2>
+      <p id="mode-caption"></p>
+      <label>復帰用PIN<input id="mode-pin" type="password" inputmode="numeric" autocomplete="off" required maxlength="12" autofocus></label>
+      <div id="mode-setup">
+        <label>患者用の操作ボタンの位置
+          <select id="control-side" aria-describedby="hand-help">
+            <option value="standard">標準</option>
+            <option value="left">左寄せ（左手で操作）</option>
+            <option value="right">右寄せ（右手で操作）</option>
+          </select>
+        </label>
+        <p class="hand-help" id="hand-help">開始・終了・回答確定などの位置を調整します。刺激や選択肢の並びは変わりません。</p>
+        <label>PINを再入力<input id="mode-repeat" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>
+        <p>数字4〜8桁。再読み込み後も復帰に必要です。</p>
+        <p>PINを忘れた場合の復帰コード <strong id="mode-backup"></strong><br>切り替える前に療法士が控えてください。</p>
+      </div>
+      <p role="alert" id="mode-error"></p>
+      <button type="button" class="secondary" id="mode-cancel">キャンセル</button>
+      <button class="primary" id="mode-apply">切り替える</button>
+    </form>
+  </dialog>
+  <dialog id="staff-dialog" aria-labelledby="staff-title" aria-describedby="staff-hint">
+    <span class="mark">CRT</span>
+    <h2 id="staff-title">療法士認証</h2>
+    <p id="staff-hint"></p>
+    <form id="staff-form" hidden autocomplete="off">
+      <label><span id="staff-current-label">療法士用パスワード</span>
+        <input id="staff-current" type="password" autocomplete="current-password" required>
+      </label>
+      <div id="staff-new">
+        <label>新しいパスワード<input type="password" id="staff-password" autocomplete="new-password" required></label>
+        <label>もう一度入力<input type="password" id="staff-repeat" autocomplete="new-password" required></label>
+      </div>
+      <p role="status" id="staff-progress"></p>
+      <p role="alert" id="staff-error"></p>
+      <button type="submit" id="staff-submit" class="primary">確認</button>
+      <button type="button" id="staff-cancel" class="secondary">キャンセル</button>
+    </form>
+  </dialog>
+  <footer class="wrap">Ver.1.0.0-rc.1（第34回開発版）　<span id="offline-status" role="status"></span> <button type="button" class="secondary" id="offline-check" hidden>オフライン用ファイルを再確認</button></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* Tablet controls. Keep stimuli and their reading order independent of hand preference. */
+#mode-setup select {
+  display:block; width:100%; font:inherit; min-height:52px; padding:.5rem;
+  border:1px solid #456c63; border-radius:.65rem; color:#143a37; background:white;
+}
+#mode-setup .hand-help { margin:.4rem 0; font-size:1rem; }
+.in-task main {
+  padding-top:max(.65rem,env(safe-area-inset-top));
+  padding-bottom:max(.65rem,env(safe-area-inset-bottom));
+}
+.in-task .task-bar { gap:.6rem; line-height:1.35; }
+.in-task .task-bar button {
+  min-height:56px; margin:0; border-color:#885030; color:#743615;
+  font-weight:700; background:#fffaf5;
+}
+.in-task .task-bar button:active { background:#ffe3cd; }
+.in-task button, #practice button, dialog button { -webkit-user-select:none; user-select:none; }
+.in-task button:focus-visible, #practice button:focus-visible {
+  outline:3px solid #084d98; outline-offset:3px;
+}
+#mem-actions:not([hidden]) {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+}
+#mem-answer { flex-basis:100%; }
+#mem-actions, .exec-controls { gap:0 clamp(.6rem,2vw,1.25rem); flex-wrap:wrap; }
+:is(#mem-actions,.exec-controls) button {
+  min-height:60px; min-width:min(38%,11rem); font-size:1.22rem; margin:.2rem 0;
+}
+#exec-panel #exec-options button[aria-pressed="true"] {
+  border-color:#0b5649; box-shadow:inset 0 0 0 2px #0b5649;
+}
+#mem-stage button.chosen { -webkit-text-fill-color:white; }
+#exec-panel #exec-options button:disabled:not([aria-pressed="true"]) { opacity:.72; }
+#mem-actions button:disabled, .exec-controls button:disabled {
+  opacity:1; background:#e2e9e6; border-color:#a8bcb6; color:#435953;
+}
+#practice { margin:1.5rem auto; }
+#practice-instruction { font-weight:600; margin-block:1.2rem; }
+#practice #practice-unlock { margin-top:2rem; min-height:56px; }
+.assigned .detail-card > button { display:block; width:min(100%,23rem); margin:1rem auto; }
+.assigned .detail-card > .secondary { margin-top:1.25rem; }
+.assigned[data-controls="left"] :is(#practice,.detail-card) > button { margin-left:0; }
+.assigned[data-controls="right"] :is(#practice,.detail-card) > button { margin-right:0; }
+.assigned[data-controls="left"] :is(#mem-actions,.exec-controls) { justify-content:flex-start; }
+.assigned[data-controls="right"] :is(#mem-actions,.exec-controls) { justify-content:flex-end; }
+.assigned[data-controls="left"] :is(#mem-submit,#exec-confirm) { order:-1; }
+.assigned[data-controls] #mem-answer { order:-2; }
+.assigned[data-controls="left"] .task-bar button { order:-1; }
+.in-task dialog[open] { max-width:min(94vw,35rem); max-height:90vh; max-height:90dvh; }
+.in-task dialog button { min-height:58px; margin:.4rem; }
+@media (min-width: 600px) {
+  #practice { max-width:48rem; }
+  #practice #practice-start { min-height:84px; font-size:1.6rem; }
+  .in-task .task-bar { flex-wrap:nowrap; }
+  .in-task .task-bar :is(button,#timer,#rt-progress,#exec-progress,#mem-progress) { flex-shrink:0; }
+  #playing {
+    display:grid; grid-template-rows:auto auto minmax(min-content,1fr) auto;
+    height: min(100vh - 1.5rem, 50rem);
+    height: min(100svh - 1.5rem, 50rem);
+  }
+  #scan-guide { grid-row:2; }
+  #number-grid, #number-grid[data-edge] {
+    grid-row:3; height:auto; max-height:41rem; align-self:stretch;
+    margin-top:.65rem; min-height:calc(var(--side) * 62px);
+    gap:clamp(8px,1.25vmin,14px);
+  }
+  #hint, #scan-cue { grid-row:4; grid-column:1; margin:.35rem 0 0; line-height:1.35; }
+  #hint { min-height:1.45em; }
+  #hint:not(:empty) { z-index:1; background:#f1f6f4; }
+  #mem-prompt, #rt-instruction { margin:.85rem 0; line-height:1.45; }
+  #exec-response { min-height:2em; font-size:1.18rem; font-weight:600; }
+  #exec-options button { font-size:1.18rem; }
+  #exec-options { gap:1rem; }
+  #mem-stage.positions, #mem-stage.location {
+    width:min(100%,max(13rem,100svh - 20rem),28rem);
+  }
+  #mem-stage.match button { font-size:clamp(2rem,5vmin,3rem); }
+  #mem-answer { font-size:1.35rem; }
+}
+@media (min-width:600px) and (max-height:740px) {
+  #exec-topic { margin:.4rem 0; font-size:1.3rem; }
+  #exec-rule, #mem-prompt, #rt-instruction { padding:.55rem .8rem; margin:.5rem 0; }
+  #exec-options { gap:.65rem; }
+  #exec-options button { min-height:64px; padding:.5rem .7rem; line-height:1.35; }
+  #exec-response { margin:.5rem 0; line-height:1.4; }
+  #mem-answer { margin:.45rem 0; }
+  #mem-stage.single { height:46svh; }
+}
+@media(max-width:599px) {
+  #mem-actions button, .exec-controls button { font-size:1.05rem; padding:.5rem; }
+  .in-task dialog button { width:100%; margin:.35rem 0; }
+}

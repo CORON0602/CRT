@@ -1,0 +1,31 @@
+#mode-label {
+  margin-left: auto; border: 1px solid #a5cfc3; border-radius: 1rem;
+  padding: .3rem .8rem; font-size: .95rem; white-space: nowrap;
+}
+#handoff { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-block: .7rem; }
+#handoff select, #mode-form input {
+  min-height: 50px; max-width: 100%; font: inherit; background: white; color: #143a37;
+  border: 1px solid #638c82; border-radius: .65rem; padding: .5rem;
+}
+#mode-dialog { width: min(94vw, 31rem); max-height: 90vh; padding: 1.2rem; }
+#mode-form input { display: block; width: 100%; letter-spacing: .2em; font-size: 1.3rem; }
+#mode-form label { display: block; font-weight: 700; margin-top: .6rem; }
+#mode-error { color: #912812; font-weight: bold; }
+#mode-caption { background: #e5f1eb; padding: .75rem; border-radius: .75rem; }
+#mode-backup { display: inline-block; letter-spacing: .1em; }
+#practice { max-width: 40rem; margin: 4vh auto; text-align: center; }
+#practice-instruction { font-size: clamp(1.3rem, 3vw, 1.75rem); line-height: 1.8; }
+#practice button { display: block; width: min(100%, 24rem); margin: 1.5rem auto; }
+#practice #practice-start, .assigned .detail-card > button {
+  min-height: 76px; font-size: 1.45rem; margin-block: .65rem;
+}
+.assigned #patient-bar, .assigned #home, .assigned #detail, .assigned footer,
+.assigned .detail-card > :not(h1,button,.save-state,.simple-result) { display: none !important; }
+.assigned .detail-card { text-align: center; margin-top: 4vh; }
+.assigned .simple-result { font-size: 1.4rem; font-weight: 650; }
+.assigned .identity { flex-wrap: wrap; }
+@media (max-width: 36rem) {
+  .identity { flex-wrap: wrap; }
+  #mode-label { margin-left: 0; }
+  #handoff select { display: block; }
+}

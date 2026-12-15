@@ -154,3 +154,7 @@ html.task-fixed body.in-task #main {
   scroll-margin-top:calc(8rem + env(safe-area-inset-top,0px));
 }
 @media(max-width:36rem) { #detail #back { width:100%; } }
+
+.task-fixed :is(#number-grid,#mem-stage,#exec-options) button.touch-contact {
+  outline:3px solid currentColor; outline-offset:-5px;
+}

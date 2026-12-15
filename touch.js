@@ -8,6 +8,51 @@
     "rt-stop","rt-end","rt-resume","mem-submit","exec-confirm"
   ];
   const guarded = new Set(controls);
+  // Only answer buttons. Keep reaction timing, navigation and keyboard activation native.
+  let tap;
+  const answers = "#number-grid button, #mem-stage button, #exec-options button";
+  const capture = {capture:true, passive:true};
+  function clearTap() {
+    if (tap) tap.button.classList.remove("touch-contact");
+    tap = undefined;
+  }
+  document.addEventListener("touchstart", event => {
+    clearTap();
+    if (event.touches.length !== 1 || !document.documentElement.classList.contains("task-fixed")) return;
+    const button = event.target.closest(answers);
+    if (!button || button.matches(":disabled")) return;
+    const {identifier,clientX:x,clientY:y} = event.touches[0];
+    tap = {button,identifier,x,y,valid:true};
+    button.classList.add("touch-contact");
+  },capture);
+  function within(t) {
+    return t && t.identifier === tap.identifier && Math.hypot(t.clientX-tap.x,t.clientY-tap.y) <= 18;
+  }
+  document.addEventListener("touchmove", event => {
+    if (tap && !within(event.touches[0])) {
+      tap.valid = false;
+      tap.button.classList.remove("touch-contact");
+    }
+  },capture);
+  document.addEventListener("touchcancel",clearTap,capture);
+  window.addEventListener("blur",clearTap);
+  document.addEventListener("visibilitychange",clearTap);
+  document.addEventListener("touchend", event => {
+    if (!tap) return;
+    const {button,valid} = tap;
+    const t = event.changedTouches[0];
+    const accept = valid && within(t) && !event.touches.length &&
+      button.isConnected && !button.matches(":disabled") &&
+      button.contains(document.elementFromPoint(t.clientX,t.clientY));
+    clearTap();
+    if (!event.cancelable || event.defaultPrevented) return;
+    // Replace the compatibility click once, preserving the actual contact coordinates.
+    event.preventDefault();
+    if (!accept) return;
+    last = {time:performance.now(),x:t.clientX,y:t.clientY};
+    button.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,
+      view:window,detail:1,clientX:t.clientX,clientY:t.clientY}));
+  },{capture:true,passive:false});
   let last;
   document.addEventListener("click", event => {
     if (!event.isTrusted || event.detail === 0 || event.button !== 0) return;

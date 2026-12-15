@@ -90,3 +90,30 @@
   #mem-actions button, .exec-controls button { font-size:1.05rem; padding:.5rem; }
   .in-task dialog button { width:100%; margin:.35rem 0; }
 }
+
+/* Keep the task surface stationary. Dialogs retain independent scrolling. */
+html.task-fixed, html.task-fixed body {
+  overflow:hidden;
+  overscroll-behavior:none;
+  height:100%;
+}
+.task-fixed body { position:fixed; inset:0; width:100%; }
+.task-fixed #main {
+  height:100vh;
+  height:100dvh;
+  overflow:clip;
+  overscroll-behavior:none;
+}
+.task-fixed :is(#playing,#mem-play,#exec-play,#rt-play) {
+  transform-origin:top center;
+  touch-action:pinch-zoom;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.task-fixed :is(#mem-play,#exec-play,#rt-play) { display:flow-root; }
+.task-fixed dialog { overflow:auto; overscroll-behavior:contain; }
+@media (min-width:600px) and (max-height:740px) {
+  .task-fixed #exec-options button { min-height:58px; }
+  .task-fixed #exec-response { font-size:1.05rem; }
+  .task-fixed #exec-rule { line-height:1.35; }
+}

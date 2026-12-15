@@ -131,3 +131,26 @@ html.task-fixed body.in-task #main {
     height:min(50rem,calc(100dvh - var(--task-top) - var(--task-bottom) - 3px));
   }
 }
+
+/* Stay within category settings. Keep focused controls below the sticky bar. */
+#detail .category-nav {
+  position:sticky; top:0; z-index:5;
+  padding:max(12px,env(safe-area-inset-top,0px)) 0 10px;
+  background:#f1f6f4; border-bottom:1px solid #b6cec6;
+  margin-bottom:12px;
+}
+@media (display-mode:standalone) {
+  #detail .category-nav { padding-top:max(40px,env(safe-area-inset-top,0px)); }
+}
+#detail #back {
+  display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+  min-height:56px; margin:0; padding:.55rem 1.15rem;
+  font-size:1.15rem; font-weight:700; background:#175848; color:white;
+  border:2px solid #10483a;
+}
+#back span { font-size:1.5rem; line-height:1; }
+#detail #back:is(:hover,:active) { background:#103f35; }
+#detail .detail-card :is([tabindex],button,input,select,textarea,a,summary) {
+  scroll-margin-top:calc(8rem + env(safe-area-inset-top,0px));
+}
+@media(max-width:36rem) { #detail #back { width:100%; } }

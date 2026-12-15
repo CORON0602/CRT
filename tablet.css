@@ -117,3 +117,17 @@ html.task-fixed, html.task-fixed body {
   .task-fixed #exec-response { font-size:1.05rem; }
   .task-fixed #exec-rule { line-height:1.35; }
 }
+
+/* Keep the task toolbar below the iPad top edge, including standalone mode. */
+html.task-fixed body.in-task #main {
+  --task-top:max(40px,calc(env(safe-area-inset-top,0px) + 16px));
+  --task-bottom:max(12px,env(safe-area-inset-bottom,0px));
+  padding-top:var(--task-top);
+  padding-bottom:var(--task-bottom);
+}
+.task-fixed .task-bar { background:#fff; }
+@media (min-width:600px) {
+  .task-fixed #playing {
+    height:min(50rem,calc(100dvh - var(--task-top) - var(--task-bottom) - 3px));
+  }
+}

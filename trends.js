@@ -60,7 +60,29 @@ const trainingTrends = (() => {
         previous = value;
       });
     });
+    const cursor = graphic("line", {y1:12,y2:220,stroke:"#485a63","stroke-width":2,"stroke-dasharray":"3 4"});
+    svg.prepend(cursor);
+    let selected;
+    function select(i) {
+      selected = Math.max(0,Math.min(points.length-1,i));
+      cursor.setAttribute("x1",x(selected));
+      cursor.setAttribute("x2",x(selected));
+      const p = points[selected];
+      get("value").textContent = (selected+1)+" / "+points.length+"回　"+stamp.format(p.entry.started)+"　"+
+        labels.map((label,j)=>label+" "+trendData.format(p.values[j],metric)).join("　")+"　"+p.entry.reason+"　"+p.setting;
+      get("prev").disabled = selected === 0;
+      get("next").disabled = selected === points.length-1;
+    }
+    get("prev").onclick = () => select(selected-1);
+    get("next").onclick = () => select(selected+1);
+    svg.onclick = event => {
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const p = new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+      select(Math.round((p.x-78)*(points.length-1)/492));
+    };
     get("plot").replaceChildren(svg);
+    select(points.length-1);
   }
 
   function compare(points, labels, metric) {
@@ -76,10 +98,13 @@ const trainingTrends = (() => {
         const start = first.values[index];
         const end = last.values[index];
         const value = (p, n) => stamp.format(p.entry.started) + "　" + trendData.format(n, metric);
-        line.append(node("p", "初回　" + value(first, start)));
+        line.append(node("p", "範囲内の初回　" + value(first, start)));
         if (valid.length > 1) {
-          line.append(node("p", "最新　" + value(last, end)));
-          line.append(node("b", "変化量　" + trendData.format(end - start, metric, true)));
+          line.append(node("p", "最新の有効値　" + value(last, end)));
+          line.append(node("b", "初回との差　" + trendData.format(end - start, metric, true)));
+          const prev = points[points.length-2].values[index];
+          const latest = points[points.length-1].values[index];
+          line.append(node("p", "前回との差　"+(prev === null || latest === null ? "算出不可" : trendData.format(latest-prev,metric,true))));
         } else line.append(node("p", "2件以上で変化量を表示します。"));
       } else line.append(node("p", "算出できる記録がありません。"));
       box.append(line);
@@ -104,20 +129,25 @@ const trainingTrends = (() => {
     if (!rows.length) return;
     const metric = metrics[metricSelect.selectedIndex];
     const labels = metric.series ?? [metric.label];
-    const points = rows.filter(({ entry, setting }) =>
+    const filtered = rows.filter(({ entry, setting }) =>
       (!reason.value || reason.value === entry.reason) && (!condition.value || condition.value === setting)
     ).map(({ entry, setting }) => ({ entry, setting, values: trendData.values(entry, metric) }));
+    const points = filtered.slice(-Number(get("limit").value));
     const mixed = new Set(points.map(p => p.setting)).size > 1;
     const reasons = new Set(points.map(p => p.entry.reason)).size > 1;
     get("setting").textContent = condition.value || "全条件";
-    get("info").textContent = points.length ? "グラフ対象 " + points.length + "件。" +
+    get("info").textContent = points.length ? "該当 " + filtered.length + "件中、最新の " + points.length + "件を表示。グラフをタップして各回を確認できます。" +
       (mixed ? "異なる実施条件を含みます。" : "") + (reasons ? "複数の終了理由を含みます。" : "")
       : "該当する記録がありません。条件または終了理由を変更してください。";
     get("output").hidden = !points.length;
     get("share").hidden = !points.length || !reports.canSharePDF();
     get("share").onclick = points.length ? () => reports.trend(points,metric,labels,true) : null;
     get("pdf").onclick = points.length ? () => reports.trend(points, metric, labels) : null;
-    if (!points.length) return;
+    if (!points.length) {
+      get("prev").onclick = get("next").onclick = null;
+      for (const id of ["plot","value","comparison","table","key"]) get(id).replaceChildren();
+      return;
+    }
     const comparable = trendData.comparable(points);
     if (comparable) compare(points, labels, metric);
     else get("comparison").textContent = "変化量を確認するには実施条件と終了理由をそれぞれ1つに絞ってください。";
@@ -125,11 +155,14 @@ const trainingTrends = (() => {
     table(points, labels, metric);
     get("key").textContent = "横軸は実施順、縦軸は" + metric.label + "（" + metric.unit + "）。" +
       (metric.series ? "● 左、■ 右。中央列は除外します。" : "") +
-      "算出できない回は空白です。" + (comparable ? "変化量は算出できた最新値から初回値を引いています。" : "");
+      "算出できない回は空白です。" + (comparable ? "初回との差は表示範囲の有効値で比較。前回との差は末尾2件で比較。" : "");
   }
 
   function clear() {
     rows = [];
+    get("prev").onclick = get("next").onclick = null;
+    get("value").textContent = "";
+    get("limit").value = "0";
     get("share").onclick = null;
     get("share").hidden = true;
     get("pdf").onclick = null;
@@ -159,6 +192,7 @@ const trainingTrends = (() => {
     }
     patient += "　" + sessionPurpose.label(entries[0]);
     const same = group === patient + task;
+    if (!same) get("limit").value = "0";
     const oldMetric = same ? metricSelect.selectedIndex : 0;
     const oldCondition = same ? condition.value : null;
     const oldReason = same ? reason.value : "";
@@ -180,6 +214,6 @@ const trainingTrends = (() => {
     draw();
   }
 
-  for (const select of [metricSelect, reason, condition]) select.onchange = draw;
+  for (const select of [metricSelect, reason, condition, get("limit")]) select.onchange = draw;
   return { update, clear };
 })();

@@ -501,6 +501,7 @@
         <div class="fields">
           <label>表示指標<select id="trend-metric"></select></label>
           <label>終了理由<select id="trend-reason"></select></label>
+          <label class="trend-wide">表示件数（グラフ・表・経過報告PDF）<select id="trend-limit"><option value="0">全件</option><option value="5">直近5件</option><option value="10">直近10件</option></select></label>
           <label class="trend-wide">実施条件<select id="trend-condition"></select></label>
         </div>
         <p id="trend-setting"></p>
@@ -510,6 +511,11 @@
           <button id="trend-share" hidden>経過報告PDFの共有画面を開く</button>
           <div id="trend-comparison"></div>
           <div id="trend-plot"></div>
+          <div id="trend-reader">
+            <p id="trend-value" role="status"></p>
+            <button type="button" id="trend-prev">← 前の回</button>
+            <button type="button" id="trend-next">次の回 →</button>
+          </div>
           <p id="trend-key"></p>
           <details id="trend-details">
             <summary>実施日時・数値・条件を確認</summary>
@@ -574,7 +580,7 @@
       <button type="button" id="staff-cancel" class="secondary">キャンセル</button>
     </form>
   </dialog>
-  <footer class="wrap">Ver.1.0.0-rc.1（第39回開発版）　<span id="offline-status" role="status"></span> <button type="button" class="secondary" id="offline-check" hidden>オフライン用ファイルを再確認</button></footer>
+  <footer class="wrap">Ver.1.0.0-rc.1（第40回開発版）　<span id="offline-status" role="status"></span> <button type="button" class="secondary" id="offline-check" hidden>オフライン用ファイルを再確認</button></footer>
 <script src="./difficulty.js" defer></script>
 </body>
 </html>

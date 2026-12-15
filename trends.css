@@ -29,3 +29,9 @@
   #trend-panel .fields { grid-template-columns: 1fr; }
   #trend-panel { padding-inline: .6rem; }
 }
+
+#trend-reader { background:white; border:1px solid #99bdb2; border-radius:.8rem; padding:.8rem; }
+#trend-value { font-size:1.05rem; font-weight:650; margin:0 0 .6rem; }
+#trend-reader button { min-height:52px; width:46%; background:#175848; color:white; border:0; border-radius:.6rem; font-weight:bold; }
+#trend-reader button:disabled { background:#e1eae7; color:#526661; }
+#trend-plot svg { cursor:pointer; touch-action:manipulation; }

@@ -1,7 +1,7 @@
-// CRT 38 GitHub Pages
-const BUILD = '4b7f8e728ae992095199c23e';
+// CRT 39 GitHub Pages
+const BUILD = 'd3e4e300e0e8ad33179badf8';
 const FILES = {
-  "index.html": "sha256-FUoKd1Q47WsMzqzmMLc6/MQWu27yO1GfNu/ANSV0mno=",
+  "index.html": "sha256-NEwtL/b9B+RQv37qCS0mmE02200HM7xaoUSQOXPfP3Q=",
   "manifest.webmanifest": "sha256-dVyiVdLaofsCh2Tg5kjikYMe9bGIW6VoGsPLagjtvh8=",
   "app.css": "sha256-LY5ZUY2fcf8XHc9vT1BqRtLI1EmFaAsg3kcvtmN0lWI=",
   "auth.css": "sha256-rAi8B4ATfDL0kC1YuO7fIt/CYhE9earlFJHBJfsP2iY=",
@@ -14,7 +14,7 @@ const FILES = {
   "scanning.css": "sha256-4nqO8R6yY7kFmvRn+WffaLPHIc2M0b1ucaB8AvvOwZU=",
   "spatial.css": "sha256-1kW6eURo0BLzSNxxGQh6sAeM0DJ9KSSlNEna6C2Lpw0=",
   "storage.css": "sha256-dFRcf78X2zyU0D+tloLRYnGGbGfPcnBpk3dvkstA//0=",
-  "tablet.css": "sha256-nbMlJAwzURUyRJoJDATCfStJ2akLWi/qXfbrInBqfP8=",
+  "tablet.css": "sha256-Lmp+H95CKNDKVMs45PGa3ihM9GMLMZkPqCvGcK+EASY=",
   "trends.css": "sha256-DtQ8qRZb3rXIO87eS/+P3nA4NPhbdAVt2+ulhIbdLqA=",
   "crt-180.png": "sha256-o3TTjuGbgktW3YzKeqCBYBrg2aH6M3lfdNu/Z+n7qYs=",
   "crt-192.png": "sha256-RQgr3azn2KpAaRgzRQD6hGa0jOVH5y8Vh7+W8hnKxmk=",
@@ -25,6 +25,7 @@ const FILES = {
   "executive-rounds.js": "sha256-/UQpXMY90ygRLrIT4gZq4dImCHTQoAA2XBbMh/NNj9g=",
   "memory-rounds.js": "sha256-fa6AWfgIQvs9/bMfxOuNoQsRCBh2rzadl9GoyhV+J7E=",
   "search-tasks.js": "sha256-NOzkzvpCo+7/ozNnPk/srlVH0sBpkUhXkmXtrdVVb6s=",
+  "difficulty.js": "sha256-akZ6XhY4bAdY4tC3bHaCiKpIZgFH9BIPl+Tuqq7NQZU=",
   "csv.js": "sha256-MxbtDcff/cOmMqR/XkdDpoYGzBJhI+7muvZosaNQA7o=",
   "pdf.js": "sha256-sbTB5gJmOSPM2ZxTjFBwj8JiNjpfz4RJ8Jazqfevh9E=",
   "reports.js": "sha256-OTANCYvXPo0HItS8xPFLC+ku+xrcULEXGq5Bf/H1LAQ=",

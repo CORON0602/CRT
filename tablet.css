@@ -158,3 +158,10 @@ html.task-fixed body.in-task #main {
 .task-fixed :is(#number-grid,#mem-stage,#exec-options) button.touch-contact {
   outline:3px solid currentColor; outline-offset:-5px;
 }
+
+.difficulty { margin:1rem 0; padding:.8rem; border:1px solid #97b4ac; border-radius:.8rem; min-width:0; }
+.difficulty legend { font-weight:700; }
+.difficulty div { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; }
+.difficulty button { border:2px solid #175848; color:#175848; background:white; border-radius:.6rem; font-weight:700; min-height:56px; padding:.3rem; }
+.difficulty button[aria-pressed=true] { background:#175848; color:white; }
+.difficulty p { margin:.65rem 0 0; }

@@ -98,7 +98,7 @@ const reports = (() => {
     const entry = points[0].entry;
     const page = reportPage("経過報告",patient(entry) + "　" + entry.name + "　" + metric.label,sessionPurpose.label(entry));
     const { ctx, text } = page;
-    page.paragraph(date.format(entry.started) + " 〜 " + date.format(points[points.length-1].entry.started) +
+    page.paragraph("表示範囲　" + date.format(entry.started) + " 〜 " + date.format(points[points.length-1].entry.started) +
       "　計 " + points.length + "件");
     const settings = [...new Set(points.map(p => p.setting))];
     page.paragraph("終了理由　" + [...new Set(points.map(p => p.entry.reason))].join("・") +
@@ -109,14 +109,21 @@ const reports = (() => {
     const colors = ["#006459","#a83f14"];
     if (comparable) labels.forEach((label,k) => {
       const valid = points.filter(p => p.values[k] !== null);
-      let line = "算出できる記録なし";
-      if (valid.length) {
-        const first = valid[0].values[k];
-        const last = valid[valid.length-1].values[k];
-        line = "初回 " + trendData.format(first,metric);
-        if (valid.length>1) line += "　最新 " + trendData.format(last,metric) + "　変化量 " + trendData.format(last-first,metric,true);
+      const write = text => page.paragraph(text,14,colors[k],true);
+      if (!valid.length) {
+        write(label + "　有効な記録なし");
+        return;
       }
-      page.paragraph(label + "　" + line,14,colors[k],true);
+      const first = valid[0];
+      const last = valid[valid.length-1];
+      const describe = p => date.format(p.entry.started) + "　" + trendData.format(p.values[k],metric);
+      write(label + "　表示範囲内の最初の有効値　" + describe(first));
+      if (valid.length === 1) {
+        write("有効な記録が1件のため、変化量は算出できません。");
+        return;
+      }
+      write("表示範囲内の最新の有効値　" + describe(last) +
+        "　変化量 " + trendData.format(last.values[k]-first.values[k],metric,true));
     });
     page.section("実施順の推移（" + metric.unit + "）");
     const top = page.space(300);
@@ -163,7 +170,7 @@ const reports = (() => {
     }
     ctx.textAlign = "left";
     text(labels.length>1 ? "左は緑の実線と丸、右は橙の破線と四角。中央列は除外。" : "横軸は実施順、縦軸は測定値です。",46,top+253,13);
-    text("空白は算出不可。変化量は算出できる最新値から初回値を引いた値です。",46,top+273,13);
+    text("空白は算出不可。変化量 ＝ 表示範囲内の最新の有効値 − 表示範囲内の最初の有効値。",46,top+273,13);
     page.section("各回の記録",Math.min(3,points.length)*30);
     points.forEach((p,i) => {
       const values = p.values.map((value,j) => labels[j] + " " + trendData.format(value,metric)).join("　");

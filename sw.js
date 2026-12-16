@@ -1,7 +1,7 @@
-// CRT 41 GitHub Pages
-const BUILD = '462079674e67029d78169603';
+// CRT 42 GitHub Pages
+const BUILD = 'ef78f80a183674c2696e1bcb';
 const FILES = {
-  "index.html": "sha256-hVh/VY/xpi8f5nqAiKf7vyGq7uwlvnxTfEVyFAmS0+o=",
+  "index.html": "sha256-segUNVBGuP/Y40QDM3aQWqMqe5iG9sMdyFdq8ivzo+4=",
   "manifest.webmanifest": "sha256-dVyiVdLaofsCh2Tg5kjikYMe9bGIW6VoGsPLagjtvh8=",
   "app.css": "sha256-LY5ZUY2fcf8XHc9vT1BqRtLI1EmFaAsg3kcvtmN0lWI=",
   "auth.css": "sha256-rAi8B4ATfDL0kC1YuO7fIt/CYhE9earlFJHBJfsP2iY=",
